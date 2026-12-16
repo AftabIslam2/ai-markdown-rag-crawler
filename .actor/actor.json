@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-markdown-rag-crawler",
+  "title": "AI-Ready Web-to-Markdown & RAG Crawler",
+  "description": "Crawl websites or sitemaps and convert pages into clean, boilerplate-free Markdown and RAG chunks for LLMs, AI agents, LangChain, n8n, and MCP.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
