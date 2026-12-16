@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI-Ready Web-to-Markdown & RAG Crawler Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Crawled Markdown Pages",
+      "description": "Dataset containing clean LLM-ready Markdown, metadata, token estimates, and optional RAG chunks per URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "url",
+          "wordCount",
+          "estimatedTokens",
+          "chunksCount",
+          "depth",
+          "language",
+          "markdown"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Page Title", "format": "text" },
+          "url": { "label": "URL", "format": "link" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "estimatedTokens": { "label": "Est. Tokens", "format": "number" },
+          "chunksCount": { "label": "RAG Chunks", "format": "number" },
+          "depth": { "label": "Depth", "format": "number" },
+          "language": { "label": "Lang", "format": "text" },
+          "markdown": { "label": "Markdown Preview", "format": "text" }
+        }
+      }
+    }
+  }
+}

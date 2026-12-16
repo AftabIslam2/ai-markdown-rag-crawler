@@ -1,0 +1,85 @@
+{
+  "title": "AI-Ready Web-to-Markdown & RAG Crawler",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs or Sitemap XML URLs",
+      "type": "array",
+      "description": "List of webpage URLs or sitemap.xml URLs to crawl and convert into clean Markdown.",
+      "editor": "stringList",
+      "prefill": [
+        "https://docs.apify.com/academy/web-scraping-for-beginners"
+      ]
+    },
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Maximum number of pages to crawl and output per run.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxCrawlDepth": {
+      "title": "Max Crawl Depth",
+      "type": "integer",
+      "description": "0 = crawl only Start URLs; 1+ = follow same-domain internal links up to this depth.",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "stripBoilerplate": {
+      "title": "Remove Navigation, Ads & Boilerplate",
+      "type": "boolean",
+      "description": "Strip navbars, footers, sidebars, scripts, and cookie banners for cleaner LLM/RAG context.",
+      "default": true
+    },
+    "includePaths": {
+      "title": "Include URL Path Filters (Optional)",
+      "type": "array",
+      "description": "Only crawl URLs whose path contains at least one of these substrings (e.g. /docs, /blog). Leave empty for all.",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludePaths": {
+      "title": "Exclude URL Path Filters (Optional)",
+      "type": "array",
+      "description": "Skip URLs whose path contains any of these substrings (e.g. /login, /cart, /tag).",
+      "editor": "stringList",
+      "default": [
+        "/login",
+        "/signup",
+        "/cart",
+        "/checkout"
+      ]
+    },
+    "chunkSizeChars": {
+      "title": "RAG Chunk Size (Characters, Optional)",
+      "type": "integer",
+      "description": "Set > 0 (e.g. 1500) to also return pre-split text chunks for vector databases. 0 disables chunking.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Number of pages fetched in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy settings for protected websites.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}
